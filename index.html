@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fluidsim: real-time fluid in your browser</title>
+<meta name="description" content="Stir coloured dye, watch smoke rise and see air flow around an obstacle. An incompressible fluid solver running live in your browser.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <canvas id="c" width="512" height="512" aria-label="Fluid. Drag to stir."></canvas>
+  <aside>
+    <h1>Fluidsim</h1>
+    <p class="muted">Drag on the fluid to stir it. Each stroke adds dye and pushes the water.</p>
+    <label>Scene
+      <select id="scene">
+        <option value="paint">Ink in water</option>
+        <option value="smoke">Rising smoke</option>
+        <option value="tunnel">Wind tunnel</option>
+      </select>
+    </label>
+    <label>Tool
+      <select id="tool"><option value="stir">Stir and add dye</option><option value="wall">Draw obstacles</option></select>
+    </label>
+    <label>Swirl (vorticity confinement) <input id="vort" type="range" min="0" max="20" step="0.5" value="6"></label>
+    <label>Thickness (viscosity) <input id="visc" type="range" min="0" max="0.0005" step="0.00001" value="0"></label>
+    <label>Grid <select id="res"><option value="64">64 × 64</option><option value="128" selected>128 × 128</option><option value="192">192 × 192</option></select></label>
+    <label class="check"><input id="arrows" type="checkbox"> Show velocity arrows</label>
+    <div class="row"><button id="clear">Clear</button><button id="pause">Pause</button></div>
+    <p class="muted small" id="fps"></p>
+  </aside>
+</main>
+<footer>MIT licensed. <a href="https://github.com/f260516-hub/fluidsim">Source on GitHub</a></footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "fluidsim",
+  "version": "1.0.0",
+  "description": "Real-time incompressible fluid simulation in the browser: Stam's stable fluids with obstacles, vorticity confinement and buoyancy",
+  "type": "module",
+  "scripts": { "test": "node --test" },
+  "license": "MIT",
+  "engines": { "node": ">=20" }
+}
